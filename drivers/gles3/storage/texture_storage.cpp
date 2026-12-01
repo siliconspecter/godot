@@ -2274,7 +2274,9 @@ Image::Format TextureStorage::texture_get_format(RID p_texture) const {
 uint32_t TextureStorage::texture_get_texid(RID p_texture) const {
 	Texture *texture = texture_owner.get_or_null(p_texture);
 
-	ERR_FAIL_NULL_V(texture, 0);
+	if (unlikely(texture == nullptr)) {
+		return 0;
+	}
 
 	return texture->tex_id;
 }
